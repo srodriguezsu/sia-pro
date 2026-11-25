@@ -1,3 +1,4 @@
+import { createGoToButton } from "../utils/siaNavigation.js";
 import { tipologiaClass, compareTipologias, getTipologiaKey, formatTipologiaName } from "../utils/tipologias.js";
 import { findApprovedAttempt } from "../domain/historySummary.js";
 import {
@@ -57,8 +58,9 @@ export function renderHorario(container) {
         emptyState.innerHTML = `
             <div class="empty-icon">📅</div>
             <h3>Tu horario está vacío</h3>
-            <p>Navega a <strong>Proceso de inscripción > Asignaturas disponibles para cursar</strong> y haz clic en <strong>➕ Agregar al Horario</strong> en las asignaturas que deseas tomar.</p>
+            <p>Abre <strong>Proceso de inscripción > Asignaturas disponibles para cursar</strong> y haz clic en <strong>➕ Agregar al Horario</strong> en las asignaturas que deseas tomar.</p>
         `;
+        emptyState.appendChild(createGoToButton("asignaturasDisponibles"));
         wrapper.appendChild(emptyState);
         container.appendChild(wrapper);
         return;
@@ -75,6 +77,7 @@ export function renderHorario(container) {
     panelTitle.textContent = "Asignaturas seleccionadas";
     panelTitle.className = "sia-horario-panel-title";
     configPanel.appendChild(panelTitle);
+    configPanel.appendChild(createGoToButton("asignaturasDisponibles", undefined, "Agregar más asignaturas"));
 
     // Calculate credit metrics (only for subjects with a group selected)
     let totalCredits = 0;

@@ -24,14 +24,25 @@ export const SIA_PAGES = {
         section: "Información académica",
         itemClass: "AC_EXP_ALU",
         labels: ["Mi historia académica", "Historia académica"],
-        path: "Información académica > Mi historia académica"
+        path: "Información académica > Mi historia académica",
+        loading: ["Cargando tu historia académica…", "Abrimos Mi historia académica en el SIA y guardamos tus datos. No hagas clic en el SIA mientras tanto.", 20000]
     },
     calificaciones: {
         label: "Mis calificaciones",
         section: "Información académica",
         itemClass: "AC_MIS_NOT",
         labels: ["Mis calificaciones"],
-        path: "Información académica > Mis calificaciones"
+        path: "Información académica > Mis calificaciones",
+        loading: ["Cargando tus calificaciones…", "Abrimos Mis calificaciones y cargamos cada asignatura de todos tus semestres. Tarda unos segundos: no hagas clic en el SIA mientras tanto.", 30000]
+    },
+    asignaturasDisponibles: {
+        label: "Asignaturas disponibles para cursar",
+        section: "Proceso de inscripción",
+        itemClass: "AC_ASS_MAT",
+        labels: ["Asignaturas disponibles para cursar"],
+        path: "Proceso de inscripción > Asignaturas disponibles para cursar",
+        // The student works on this SIA page, so the window closes instead of waiting for it
+        closeModal: true
     }
 };
 
@@ -121,8 +132,8 @@ export function consumeReturnTab(page) {
 /**
  * Button that opens a SIA page; if SIA's menu entry cannot be found it shows where to go.
  *
- * @param {"historia"|"calificaciones"} page - Page to open.
- * @param {string} returnTab - Extension tab to reopen afterwards.
+ * @param {"historia"|"calificaciones"|"asignaturasDisponibles"} page - Page to open.
+ * @param {string} [returnTab] - Extension tab to reopen afterwards.
  * @param {string} [text] - Button text.
  * @returns {HTMLElement} Wrapper with the button and its fallback hint.
  */
@@ -137,15 +148,13 @@ export function createGoToButton(page, returnTab, text) {
     hint.className = "sia-goto-hint";
     btn.addEventListener("click", async () => {
         hint.textContent = "";
-        // The SIA Pro window stays open with a loading state while SIA changes page underneath
-        showLoading(
-            page === "historia" ? "Cargando tu historia académica…" : "Cargando tus calificaciones…",
-            page === "historia"
-                ? "Abrimos Mi historia académica en el SIA y guardamos tus datos. No hagas clic en el SIA mientras tanto."
-                : "Abrimos Mis calificaciones y cargamos cada asignatura de todos tus semestres. Tarda unos segundos: no hagas clic en el SIA mientras tanto.",
-            page === "historia" ? 20000 : 30000
-        );
+        const info = SIA_PAGES[page];
+        if (info.loading) {
+            // The SIA Pro window stays open with a loading state while SIA changes page underneath
+            showLoading(...info.loading);
+        }
         const ok = await goToSiaPage(page, returnTab);
+        if (ok && info.closeModal) document.getElementById("sia-modal")?.classList.remove("active");
         if (!ok) {
             hideLoading();
             hint.textContent = `Ábrela desde el menú del SIA: ${SIA_PAGES[page].path}.`;

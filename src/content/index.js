@@ -4,6 +4,7 @@ import { renderMiCarrera } from "../ui/historia_academica/miCarreraUI.js";
 import { renderHorario } from "../ui/horarioUI.js";
 import { renderExportTab } from "../ui/exportUI.js";
 import { injectAddSubjectButton } from "../ui/originalUiInjector.js";
+import { enhanceTipologiaSelect } from "../ui/tipologiaSelectEnhancer.js";
 import {
     areGradeContainersAvailable,
     areAsignaturasAvailable,
@@ -350,6 +351,7 @@ function initWhenReady() {
         if (!checkIdentity()) return;
 
         injectAddSubjectButton();
+        enhanceTipologiaSelect();
 
         // "Mis datos personales": save the institutional email and name of the account
         const personal = extractPersonalData();

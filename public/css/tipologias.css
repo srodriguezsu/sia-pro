@@ -32,3 +32,25 @@
     background: var(--tipo-color);
     vertical-align: 0.1em;
 }
+
+/* "¿Qué tipo de asignatura?" select in SIA's "Asignaturas disponibles para cursar" */
+.sia-tipo-option {
+    color: var(--tipo-text);
+    background: var(--tipo-soft);
+}
+.sia-tipo-option:checked {
+    color: white;
+    background: var(--tipo-color);
+}
+select.sia-tipo-select { min-width: 220px; }
+select.sia-tipo-select-colored {
+    color: var(--tipo-text);
+    background-color: var(--tipo-soft);
+    border-left: 4px solid var(--tipo-color);
+    font-weight: 600;
+}
+select.sia-tipo-select option:not(.sia-tipo-option) {
+    color: #1f2937;
+    background: white;
+    font-weight: normal;
+}

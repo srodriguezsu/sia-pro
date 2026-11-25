@@ -24,9 +24,16 @@ export function gradeListLinks() {
         a.offsetParent && !a.closest("#sia-unal-root") && /\(\d{6,9}\)\s*$/.test(a.textContent.trim()));
 }
 
+/**
+ * True when SIA's page title is "Mis calificaciones". Other pages (e.g. the Buscador de cursos)
+ * also list links like "NOMBRE (1234567)", so the links alone do not identify the grades list.
+ */
+const onGradesPage = () => [...document.querySelectorAll("span.ocu-titulo")]
+    .some((t) => t.offsetParent && normalize(t.textContent).toLowerCase() === "mis calificaciones");
+
 /** @returns {boolean} True on the subject list of "Mis calificaciones". */
 export function isGradesListPage() {
-    return gradeListLinks().length > 0 && !document.querySelector("span.titulo-nombre-asignatura");
+    return onGradesPage() && gradeListLinks().length > 0 && !document.querySelector("span.titulo-nombre-asignatura");
 }
 
 /** @returns {boolean} True while the loader is running. */
