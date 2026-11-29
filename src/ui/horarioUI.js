@@ -77,7 +77,6 @@ export function renderHorario(container) {
     panelTitle.textContent = "Asignaturas seleccionadas";
     panelTitle.className = "sia-horario-panel-title";
     configPanel.appendChild(panelTitle);
-    configPanel.appendChild(createGoToButton("asignaturasDisponibles", undefined, "Agregar más asignaturas"));
 
     // Calculate credit metrics (only for subjects with a group selected)
     let totalCredits = 0;
@@ -477,6 +476,7 @@ export function renderHorario(container) {
     });
 
     configPanel.appendChild(subjectsList);
+    configPanel.appendChild(createGoToButton("asignaturasDisponibles", undefined, "Agregar más asignaturas"));
     splitView.appendChild(configPanel);
 
     // Right side: Visual calendar grid
