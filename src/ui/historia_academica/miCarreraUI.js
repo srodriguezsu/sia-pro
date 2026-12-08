@@ -4,7 +4,7 @@ import { renderAvanceProgress } from "./avanceUI.js";
 import { getCreditos } from "../../domain/historyData.js";
 
 /**
- * Renders the "Mi carrera" tab: academic progress projection followed by a card with credits by typology.
+ * Renders the "Avance" tab: academic progress projection followed by a card with credits by typology.
  *
  * @param {HTMLElement} container - The DOM container for the tab.
  * @returns {void}

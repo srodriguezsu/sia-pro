@@ -1,3 +1,4 @@
+import { progressEncouragement } from "../encouragement.js";
 import { getPlannedCredits } from "../../domain/scheduleManager.js";
 import { detectOngoingSemester } from "../../domain/historySummary.js";
 import { getAsignaturas, getCreditos } from "../../domain/historyData.js";
@@ -506,6 +507,10 @@ export function renderAvanceProgress(container) {
     // Append child components to main view container
     container.appendChild(title);
     container.appendChild(keyFigures);
+    const cheer = document.createElement("p");
+    cheer.className = "sia-avance-cheer";
+    cheer.textContent = progressEncouragement(pct);
+    container.appendChild(cheer);
     container.appendChild(chartContainer);
     container.appendChild(tableContainer);
 

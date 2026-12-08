@@ -3,7 +3,8 @@ import { createStandingAlert } from "../standingAlert.js";
 import { getPlannedCredits } from "../../domain/scheduleManager.js";
 import { getAsignaturas } from "../../domain/historyData.js";
 import { loadCachedCreditos } from "../../domain/historyManager.js";
-import { buildHistorySummary, findRetakes, normalizeHistoryName, classifyAsignatura } from "../../domain/historySummary.js";
+import { buildHistorySummary, findRetakes, normalizeHistoryName, classifyAsignatura, findApprovedAttempt } from "../../domain/historySummary.js";
+import { failedSemesterEncouragement } from "../encouragement.js";
 import { calculateSemesterGPA, roundGrade } from "../../domain/gpaCalculator.js";
 import { findCalculatorSubject, openCalculatorForSubject } from "../gpaUI.js";
 import { tipologiaClass, compareTipologias, getTipologiaKey, formatTipologiaName } from "../../utils/tipologias.js";
@@ -185,7 +186,7 @@ function tipologiaFilterValue(name) {
 let pendingTipologia = null;
 
 /**
- * Opens the Historia tab already filtered by a typology (used by the credit cards in "Mi carrera").
+ * Opens the Historia tab already filtered by a typology (used by the credit cards in "Avance").
  *
  * @param {string} tipologia - Typology name.
  * @returns {void}
@@ -306,6 +307,15 @@ export function renderHistoriaAcademica(container) {
 
             const rows = document.createElement("div");
             rows.className = "sia-sem-rows";
+            // A kind word on semesters with failed subjects, noting the ones recovered later
+            if (!filtering && semesterSummary.reprobadas > 0) {
+                const failed = (data[semestre].asignaturas || []).filter((a) => classifyAsignatura(a) === "reprobada");
+                const recovered = failed.filter((a) => findApprovedAttempt(data, a.nombre)).length;
+                const note = document.createElement("div");
+                note.className = "sia-sem-encourage";
+                note.textContent = failedSemesterEncouragement(recovered, failed.length);
+                rows.appendChild(note);
+            }
             for (const asignatura of materias) {
                 rows.appendChild(buildSubjectCard(asignatura, semestre, retakes));
             }
@@ -324,7 +334,7 @@ export function renderHistoriaAcademica(container) {
 
 /**
  * Builds the filter area: a search box and a "Filtros" button that reveals status and typology
- * chips. The panel opens by itself when a filter is already active (e.g. coming from "Mi carrera"),
+ * chips. The panel opens by itself when a filter is already active (e.g. coming from "Avance"),
  * and a "Limpiar filtros" link appears whenever any filter is on.
  *
  * @param {Object} data - History grouped by semester.

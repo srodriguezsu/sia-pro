@@ -373,3 +373,10 @@
     color: white;
     box-shadow: none;
 }
+
+.sia-avance-cheer {
+    margin: 4px 0 16px;
+    font-size: 13px;
+    color: #0f6d59;
+    text-align: center;
+}

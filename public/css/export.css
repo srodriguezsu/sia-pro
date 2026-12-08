@@ -17,7 +17,7 @@
 
 .sia-export-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 20px;
     margin-bottom: 36px;
 }
@@ -624,6 +624,8 @@
 
 .sia-greeting {
     margin: 0 0 8px;
+    /* Keeps the text clear of the close button */
+    padding-right: 48px;
     font-size: 14px;
     font-weight: 600;
     color: #475569;
@@ -642,4 +644,9 @@
 .sia-export-privacy a {
     color: #0f6d59;
     font-weight: 600;
+}
+
+.sia-greeting-phrase {
+    font-weight: 400;
+    color: #64748b;
 }

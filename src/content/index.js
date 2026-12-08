@@ -1,3 +1,4 @@
+import { dailyEncouragement } from "../ui/encouragement.js";
 import { renderGpa } from "../ui/gpaUI.js";
 import { renderHistoriaAcademica } from "../ui/historia_academica/asignaturasUI.js";
 import { renderMiCarrera } from "../ui/historia_academica/miCarreraUI.js";
@@ -63,7 +64,7 @@ function mountApp() {
                 <div class="sia-tabs">
                     <button class="sia-tab active" data-tab="gpa">Calculadora Promedio</button>
                     <button class="sia-tab" data-tab="historia">Historia</button>
-                    <button class="sia-tab" data-tab="carrera">Mi carrera</button>
+                    <button class="sia-tab" data-tab="carrera">Avance</button>
                     <button class="sia-tab" data-tab="horario">Horario</button>
                     <button class="sia-tab" data-tab="export">Exportar</button>
                 </div>
@@ -129,13 +130,19 @@ async function verifyAccountOnce() {
     if (!(await goToSiaPage("datosPersonales", activeTab))) hideLoading();
 }
 
-/** Greeting above the tabs with the student's first name. */
+/** Greeting above the tabs with the student's first name and a phrase of the day. */
 function renderGreeting() {
     const el = document.getElementById("sia-greeting");
     if (!el) return;
     const name = getFirstName();
-    el.textContent = name ? `Hola, ${name}` : "";
-    el.hidden = !name;
+    el.innerHTML = "";
+    const hello = document.createElement("span");
+    hello.textContent = name ? `Hola, ${name}.` : "Hola.";
+    const phrase = document.createElement("span");
+    phrase.className = "sia-greeting-phrase";
+    phrase.textContent = dailyEncouragement();
+    el.append(hello, " ", phrase);
+    el.hidden = false;
 }
 
 /**
@@ -302,7 +309,7 @@ function bindUIEvents() {
             const target = document.getElementById(`tab-${tab.dataset.tab}`);
             target.classList.add("active");
 
-            // "Mi carrera" uses the plan from Horario, so refresh it whenever it is opened
+            // "Avance" uses the plan from Horario, so refresh it whenever it is opened
             if (tab.dataset.tab === "carrera") renderMiCarrera(target);
         });
     });

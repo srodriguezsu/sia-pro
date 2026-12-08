@@ -1,6 +1,6 @@
 /**
  * Shared typology (tipología) identity: every typology gets a fixed color family
- * so it looks the same across the whole UI (Mi carrera, Historia, Calculadora, Horario).
+ * so it looks the same across the whole UI (Avance, Historia, Calculadora, Horario).
  * Colors live in public/css/tipologias.css as .sia-tipo-<key> classes.
  */
 

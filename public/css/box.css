@@ -53,16 +53,19 @@
     width: 95vw;
     height: 95vh;
     border-radius: 12px;
-    padding: 4rem;
+    /* Padding shrinks with the window so small windows keep room for content */
+    padding: clamp(1rem, 4vw, 4rem);
+    box-sizing: border-box;
     overflow-y: auto;
+    overflow-x: hidden;
     position: relative;
     scrollbar-color: #cbd5e0 #f1f5f9;
 }
 
 .sia-close-btn {
     position: absolute;
-    top: 40px;
-    right: 40px;
+    top: clamp(8px, 2.5vw, 40px);
+    right: clamp(8px, 2.5vw, 40px);
     border: none;
     background: transparent;
     width: 36px;
@@ -101,6 +104,9 @@
 .sia-tabs {
     display: flex;
     gap: 10px;
+    /* Narrow windows: tabs scroll sideways instead of overflowing the modal */
+    overflow-x: auto;
+    scrollbar-width: thin;
     border-bottom: 2px solid #e2e8f0;
     margin-bottom: 20px;
 }
@@ -113,6 +119,8 @@
     font-weight: 500;
     border-bottom: 3px solid transparent;
     color: #64748b;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: all 0.2s ease;
 }
 
@@ -134,4 +142,33 @@
 
 .sia-tab-content.active {
     display: block;
+}
+
+/* ===== Smaller windows ===== */
+@media (max-width: 900px), (max-height: 600px) {
+    .sia-floating-btn {
+        width: 64px;
+        height: 64px;
+        bottom: 12px;
+        right: 12px;
+    }
+
+    .sia-modal-content {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .sia-tabs {
+        gap: 4px;
+        /* Leave room for the close button */
+        margin-right: 40px;
+    }
+
+    .sia-tab {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
 }

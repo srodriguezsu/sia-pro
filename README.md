@@ -6,7 +6,7 @@ Enlace oficial [Chrome Webstore](https://chromewebstore.google.com/detail/ebcehh
 
 ## Objetivo del Proyecto
 
-SIA UNAL Pro mejora la experiencia del SIA para los estudiantes de la Universidad Nacional de Colombia (UNAL): calcula el promedio de cada asignatura mientras navegas tus calificaciones, proyecta tu PAPA, reorganiza la historia académica, muestra tu avance de carrera y te ayuda a armar un horario sin cruces.
+SIA UNAL Pro mejora la experiencia del SIA para los estudiantes de la Universidad Nacional de Colombia (UNAL): calcula el promedio de cada asignatura mientras navegas tus calificaciones, proyecta tu PAPA, reorganiza la historia académica, muestra tu avance en el programa y te ayuda a armar un horario sin cruces.
 
 ## Características Principales
 
@@ -21,7 +21,7 @@ SIA UNAL Pro mejora la experiencia del SIA para los estudiantes de la Universida
 - Búsqueda y filtros por estado, tipología y **rango de nota**, con orden por nota, nombre o créditos.
 - **Avisos de situación académica**: si tu PAPA (real o proyectado) se acerca o baja de 3.0, muestra una meta concreta para recuperarlo y explica la regla de reingreso (desde 2.7) según el Estatuto Estudiantil (Acuerdo 008 de 2008).
 
-### Mi carrera
+### Avance
 - Avance de créditos con proyección de semestres restantes.
 - Créditos por tipología (fundamentación, disciplinar, libre elección, trabajo de grado, nivelación), incluyendo los planeados en el horario.
 
@@ -71,7 +71,7 @@ SIA UNAL Pro mejora la experiencia del SIA para los estudiantes de la Universida
 │   │   └── scheduleManager.js   # Asignaturas del horario y cruces
 │   ├── scraper/domScraper.js    # Extracción del DOM del SIA
 │   ├── ui/
-│   │   ├── historia_academica/  # Historia, Mi carrera, créditos y avance
+│   │   ├── historia_academica/  # Historia, Avance, créditos y avance
 │   │   ├── exportUI.js          # Exportar CSV
 │   │   ├── gpaUI.js             # Calculadora de promedio
 │   │   ├── horarioUI.js         # Horario y calendario semanal
@@ -119,7 +119,7 @@ cd dist && zip -r ../sia-pro.zip . * && cd ..
 3. Haz clic en el widget para abrir el panel con pestañas:
    - **Calculadora Promedio**: notas por asignatura, simulación, nota objetivo y PAPA proyectado.
    - **Historia**: semestres, filtros y avisos de situación académica.
-   - **Mi carrera**: avance de créditos, proyección y créditos por tipología.
+   - **Avance**: avance de créditos, proyección y créditos por tipología.
    - **Horario**: planeador, calendario semanal y generador de horarios.
    - **Exportar**: CSV y diccionario de datos.
 

@@ -1,6 +1,6 @@
 .sia-tipologias-wrapper {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 24px;
     padding: 24px 0;
     scrollbar-color: #cbd5e0 #f1f5f9;
@@ -308,7 +308,7 @@
 }
 
 .sia-tipologias-wrapper {
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 12px;
     padding: 16px 0 0;
 }
