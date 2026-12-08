@@ -71,7 +71,7 @@ SIA UNAL Pro mejora la experiencia del SIA para los estudiantes de la Universida
 │   │   └── scheduleManager.js   # Asignaturas del horario y cruces
 │   ├── scraper/domScraper.js    # Extracción del DOM del SIA
 │   ├── ui/
-│   │   ├── historia_academica/  # Historia, Avance, créditos y avance
+│   │   ├── historia_academica/  # Historia, Avance y créditos
 │   │   ├── exportUI.js          # Exportar CSV
 │   │   ├── gpaUI.js             # Calculadora de promedio
 │   │   ├── horarioUI.js         # Horario y calendario semanal
