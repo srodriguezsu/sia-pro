@@ -1,4 +1,6 @@
 import { dailyEncouragement } from "../ui/encouragement.js";
+import { renderReleaseNotice } from "../ui/releaseNotice.js";
+import { renderRatingNudge, countModalOpen, FEEDBACK_FORM_URL } from "../ui/feedbackUI.js";
 import { renderGpa } from "../ui/gpaUI.js";
 import { renderHistoriaAcademica } from "../ui/historia_academica/asignaturasUI.js";
 import { renderMiCarrera } from "../ui/historia_academica/miCarreraUI.js";
@@ -17,6 +19,7 @@ import {
     extractPersonalData
 } from "../scraper/domScraper.js";
 import { saveGpaCachedSubject } from "../domain/historyManager.js";
+import { computeProgressProjection } from "../domain/progressProjection.js";
 import { refreshNewGradesBadge } from "../ui/newGradesBadge.js";
 import { getAsignaturas, getCreditos } from "../domain/historyData.js";
 import { consumeReturnTab, goToSiaPage } from "../utils/siaNavigation.js";
@@ -61,6 +64,8 @@ function mountApp() {
                     </svg>
                 </button>
                 <div id="sia-greeting" class="sia-greeting" hidden></div>
+                <div id="sia-notice-slot"></div>
+                <div id="sia-rating-slot"></div>
                 <div class="sia-tabs">
                     <button class="sia-tab active" data-tab="gpa">Calculadora Promedio</button>
                     <button class="sia-tab" data-tab="historia">Historia</button>
@@ -74,6 +79,9 @@ function mountApp() {
                 <div class="sia-tab-content" id="tab-carrera"></div>
                 <div class="sia-tab-content" id="tab-horario"></div>
                 <div class="sia-tab-content" id="tab-export"></div>
+                <div class="sia-feedback-footer">
+                    <a href="${FEEDBACK_FORM_URL}" target="_blank" rel="noopener">Enviar comentarios o reportar un error</a>
+                </div>
             </div>
         </div>
     `;
@@ -130,6 +138,24 @@ async function verifyAccountOnce() {
     if (!(await goToSiaPage("datosPersonales", activeTab))) hideLoading();
 }
 
+/**
+ * PAPA, plan progress and remaining semesters (same projection as the "Avance" tab),
+ * to choose a phrase that fits the student.
+ *
+ * @returns {{papa?: number|null, pct?: number, remainingSemesters?: number}} Context (empty without data).
+ */
+function studentContext() {
+    try {
+        const asignaturas = getAsignaturas();
+        const creditos = getCreditos();
+        if (!asignaturas || Object.keys(asignaturas).length === 0 || !creditos) return {};
+        const p = computeProgressProjection(asignaturas, creditos);
+        return p.error ? {} : { papa: p.papa, pct: p.pct, remainingSemesters: p.remainingSemesters };
+    } catch (e) {
+        return {}; // phrases fall back to general ones
+    }
+}
+
 /** Greeting above the tabs with the student's first name and a phrase of the day. */
 function renderGreeting() {
     const el = document.getElementById("sia-greeting");
@@ -140,7 +166,7 @@ function renderGreeting() {
     hello.textContent = name ? `Hola, ${name}.` : "Hola.";
     const phrase = document.createElement("span");
     phrase.className = "sia-greeting-phrase";
-    phrase.textContent = dailyEncouragement();
+    phrase.textContent = dailyEncouragement(studentContext());
     el.append(hello, " ", phrase);
     el.hidden = false;
 }
@@ -264,7 +290,16 @@ function bindUIEvents() {
         if (isLoadingShown()) return; // keep the window open while loading
         modal.classList.toggle("active");
         if (modal.classList.contains("active")) {
+            countModalOpen();
             renderAllTabs();
+            const asignaturas = getAsignaturas();
+            const noticeShown = renderReleaseNotice(document.getElementById("sia-notice-slot"), {
+                hasData: Boolean(asignaturas && Object.keys(asignaturas).length > 0),
+                onTab: (name) => document.querySelector(`.sia-tab[data-tab="${name}"]`)?.click()
+            });
+            // One prompt at a time: the rating waits while a welcome/what's-new card is shown
+            if (noticeShown) document.getElementById("sia-rating-slot").innerHTML = "";
+            else renderRatingNudge(document.getElementById("sia-rating-slot"));
             verifyAccountOnce();
         }
     });

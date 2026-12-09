@@ -51,6 +51,24 @@ const wait = async (check, timeout = 10000) => {
     return null;
 };
 
+/** Waits a random time between min and max ms, so SIA (ADF) has time to finish its requests. */
+const pause = (min, max) => new Promise((r) => setTimeout(r, min + Math.random() * (max - min)));
+
+/**
+ * Waits until the activities of the open subject stop changing (SIA draws them in parts).
+ *
+ * @returns {Promise.<void>}
+ */
+async function waitActivitiesStable() {
+    let last = "";
+    for (let i = 0; i < 8; i++) {
+        await pause(350, 650);
+        const now = areGradeContainersAvailable() ? JSON.stringify(extractActivitiesFromDom()) : "";
+        if (now && now === last) return;
+        last = now;
+    }
+}
+
 const findBackButton = () => [...document.querySelectorAll("a.af_button_link, button")]
     .find((b) => b.offsetParent && !b.closest("#sia-unal-root") && b.textContent.trim() === "Volver");
 
@@ -146,17 +164,17 @@ export async function loadAllSubjectGrades(onProgress) {
             for (let attempt = 0; attempt < 4 && !opened; attempt++) {
                 const link = gradeListLinks().find((a) => normalize(a.textContent) === name);
                 if (!link) break;
-                await new Promise((r) => setTimeout(r, attempt === 0 ? 300 : 600));
+                await (attempt === 0 ? pause(400, 900) : pause(900, 1600));
                 link.click();
-                opened = Boolean(await wait(isOpen, 3000));
+                opened = Boolean(await wait(isOpen, 5000));
             }
             if (!opened) {
                 failed.push(name);
                 continue; // still on the list: try the next subject
             }
             // Wait for the activities to be drawn
-            await wait(areGradeContainersAvailable, 3000);
-            await new Promise((r) => setTimeout(r, 300));
+            await wait(areGradeContainersAvailable, 6000);
+            await waitActivitiesStable();
             if (areGradeContainersAvailable()) {
                 const subjectName = normalizeSubjectName(extractSubjectName());
                 saveGpaCachedSubject(subjectName, extractActivitiesFromDom(), extractSubjectMeta());
@@ -169,10 +187,12 @@ export async function loadAllSubjectGrades(onProgress) {
             for (let attempt = 0; attempt < 4 && !back; attempt++) {
                 const button = findBackButton();
                 if (!button) break;
-                await new Promise((r) => setTimeout(r, attempt === 0 ? 200 : 600));
+                await (attempt === 0 ? pause(300, 700) : pause(900, 1600));
                 button.click();
-                back = Boolean(await wait(isGradesListPage, 3000));
+                back = Boolean(await wait(isGradesListPage, 5000));
             }
+            // Let the list finish loading before opening the next subject
+            if (back) await pause(500, 1200);
             if (!back) {
                 failed.push(...names.slice(i + 1));
                 break;

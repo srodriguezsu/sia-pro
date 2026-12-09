@@ -172,3 +172,88 @@
         font-size: 13px;
     }
 }
+
+/* Rating nudge and feedback link */
+.sia-rating-nudge {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 1rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    font-size: 0.95rem;
+    color: #334155;
+}
+.sia-rating-stars { display: flex; gap: 2px; }
+.sia-rating-star {
+    border: none;
+    background: transparent;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: #cbd5e0;
+    cursor: pointer;
+    padding: 0 2px;
+}
+.sia-rating-star.on { color: #f59e0b; }
+.sia-rating-close, .sia-rating-link {
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: underline;
+}
+.sia-feedback-footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+}
+.sia-feedback-footer a { color: #64748b; }
+
+/* SIA styles its own links orange; keep ours neutral */
+#sia-unal-root .sia-feedback-footer a,
+#sia-unal-root .sia-feedback-footer a:visited {
+    color: #64748b !important;
+}
+#sia-unal-root .sia-feedback-footer a:hover {
+    color: #0f6d59 !important;
+}
+
+/* Welcome / what's new card */
+.sia-notice {
+    position: relative;
+    margin: 0 0 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid #b7dcd2;
+    border-left: 4px solid #0f6d59;
+    border-radius: 10px;
+    background: #f1f8f6;
+    color: #334155;
+    font-size: 0.92rem;
+}
+.sia-notice-title { font-weight: 700; color: #0f6d59; margin-bottom: 0.4rem; }
+.sia-notice-text, .sia-notice-note { margin: 0.25rem 0; }
+.sia-notice-note { color: #64748b; font-size: 0.82rem; }
+.sia-notice-steps, .sia-notice-list { margin: 0.4rem 0 0.6rem; padding-left: 1.3rem; }
+.sia-notice-steps li { margin: 0.35rem 0; }
+.sia-notice-steps li > span { margin-right: 0.5rem; }
+.sia-notice-list li { margin: 0.2rem 0; }
+.sia-notice-close {
+    border: 1px solid #0f6d59;
+    background: #0f6d59;
+    color: white;
+    border-radius: 999px;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+@media (max-width: 640px) {
+    .sia-rating-nudge { gap: 0.4rem; }
+    .sia-rating-close, .sia-rating-link { margin-left: 0; }
+    .sia-notice { padding: 0.8rem; }
+}

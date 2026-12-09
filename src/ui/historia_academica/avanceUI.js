@@ -1,21 +1,6 @@
 import { progressEncouragement } from "../encouragement.js";
-import { getPlannedCredits } from "../../domain/scheduleManager.js";
-import { detectOngoingSemester } from "../../domain/historySummary.js";
+import { computeProgressProjection } from "../../domain/progressProjection.js";
 import { getAsignaturas, getCreditos } from "../../domain/historyData.js";
-import {
-    buildProgressData,
-    calcularPromedioPorSemestre,
-    proyectarSemestres
-} from "../../domain/historiaAcademica.js";
-import {
-    loadAllGpaCachedSubjects,
-    loadAllGpaSubjectMeta
-} from "../../domain/historyManager.js";
-
-
-
-
-
 import Chart from "chart.js/auto";
 
 /**
@@ -352,48 +337,16 @@ export function renderAvanceProgress(container) {
         return;
     }
 
-    // Fetch graduation threshold (TOTAL component row in credit table)
-    const totalData = creditos.find(c => c.componente?.toUpperCase() === "TOTAL");
-    if (!totalData) {
+    const projection = computeProgressProjection(asignaturas, creditos);
+    if (projection.error === "sin-total") {
         container.innerHTML = "<p>No se encontró el total de créditos exigidos.</p>";
         return;
     }
-
-    const totalExigidos = totalData.exigidos;
-
-    // Build historical progress dataset
-    const progressData = buildProgressData(asignaturas);
-
-    if (progressData.length === 0) {
+    if (projection.error) {
         container.innerHTML = "<p>No hay suficientes datos para generar la proyección.</p>";
         return;
     }
-
-    // Project semesters needed to reach graduation requirements
-    // Ongoing semester, deduced from the calculator (see detectOngoingSemester).
-    // If it already appears in the history (subjects that finished early), it is taken out of the
-    // real data so its partial credits do not lower the average, and shown as one projected row
-    // with those credits plus the enrolled ones. If it cannot be detected, enrollment is not projected.
-    const upcoming = [];
-    const meta = loadAllGpaSubjectMeta();
-    const calculatorSubjects = Object.keys(loadAllGpaCachedSubjects()).map((name) => ({ name, period: meta[name]?.period || null }));
-    const ongoing = (totalData.inscritos || 0) > 0 ? detectOngoingSemester(asignaturas, calculatorSubjects) : null;
-    if (ongoing) {
-        let earlyCredits = 0;
-        const last = progressData.at(-1);
-        if (ongoing.historyKey && last && last.semestre === ongoing.historyKey && progressData.length > 1) {
-            progressData.pop();
-            earlyCredits = last.creditosDelSemestre;
-        }
-        upcoming.push({
-            label: "en curso",
-            semestre: `${(ongoing.historyKey || ongoing.period).replace(" Ordinaria", "")} (en curso)`,
-            credits: earlyCredits + totalData.inscritos
-        });
-    }
-    // Then the plan in Horario for the next semester
-    upcoming.push({ label: "Horario", credits: getPlannedCredits().total });
-    const proyeccion = proyectarSemestres(progressData, totalExigidos, upcoming);
+    const { totalExigidos, progressData, proyeccion, pct, remainingSemesters, papa } = projection;
 
     // Create container elements
     const title = document.createElement("h2");
@@ -483,8 +436,6 @@ export function renderAvanceProgress(container) {
 
     // Key figures: the answer to "how far am I?" before any chart
     const lastReal = progressData.at(-1).acumulado;
-    const pct = Math.round((lastReal / totalExigidos) * 100);
-    const remainingSemesters = proyeccion.length;
     const keyFigures = document.createElement("div");
     keyFigures.className = "sia-avance-key";
     keyFigures.innerHTML = `
@@ -509,7 +460,7 @@ export function renderAvanceProgress(container) {
     container.appendChild(keyFigures);
     const cheer = document.createElement("p");
     cheer.className = "sia-avance-cheer";
-    cheer.textContent = progressEncouragement(pct);
+    cheer.textContent = progressEncouragement(pct, { remainingSemesters, papa });
     container.appendChild(cheer);
     container.appendChild(chartContainer);
     container.appendChild(tableContainer);
