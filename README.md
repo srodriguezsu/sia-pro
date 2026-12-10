@@ -13,6 +13,16 @@ Extensión para Chrome (y navegadores basados en Chromium) que mejora el **SIA d
 
 > Proyecto estudiantil independiente. No está afiliado ni respaldado por la Universidad Nacional de Colombia.
 
+## Capturas
+
+| Calculadora de promedio | Historia académica |
+| --- | --- |
+| ![Calculadora](docs/screenshots/2-calculadora.png) | ![Historia](docs/screenshots/4-historia.png) |
+| **Avance** | **Horario** |
+| ![Avance](docs/screenshots/1-avance.png) | ![Horario](docs/screenshots/3-horario.png) |
+
+<p align="center"><img src="docs/screenshots/5-tipologias.png" alt="Créditos por tipología" width="49%"></p>
+
 ## Objetivo del Proyecto
 
 SIA UNAL Pro mejora la experiencia del SIA para los estudiantes de la Universidad Nacional de Colombia (UNAL): calcula el promedio de cada asignatura mientras navegas tus calificaciones, proyecta tu PAPA, reorganiza la historia académica, muestra tu avance en el programa y te ayuda a armar un horario sin cruces.
@@ -150,7 +160,7 @@ cd dist && zip -r ../sia-pro.zip . * && cd ..
 
 ## Licencia
 
-Este proyecto es de uso libre para la comunidad estudiantil de la Universidad Nacional de Colombia.
+[MIT](LICENSE). Libre para usar, modificar y compartir.
 
 
 
