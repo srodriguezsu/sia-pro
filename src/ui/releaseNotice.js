@@ -1,21 +1,11 @@
 import { createGoToButton } from "../utils/siaNavigation.js";
 
 /**
- * One-time cards at the top of the modal:
- * - Welcome, for a new user without saved data: the three steps to get started.
- * - What's new, the first time the modal is opened after an update.
- * The last version seen is saved, so each card appears once.
+ * One-time welcome card at the top of the modal, for a new user without saved data:
+ * the three steps to get started. The last version seen is saved, so it appears once.
  */
 
 const SEEN_KEY = "sia_pro_seen_version";
-
-/** Changes of the current version, shown once after updating. Keep it short. */
-const WHATS_NEW = [
-    "Los mensajes de ánimo ahora tienen en cuenta tu PAPA y cuántos semestres te faltan.",
-    "La carga automática de notas espera a que el SIA termine, para no saltarse asignaturas.",
-    "La pestaña Mi carrera ahora se llama Avance.",
-    "Nuevo enlace para enviarnos comentarios o reportar errores."
-];
 
 function read(key) {
     try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -30,7 +20,7 @@ function currentVersion() {
 }
 
 /**
- * Renders the welcome or what's-new card (when due) into the given container.
+ * Renders the welcome card (when due) into the given container.
  *
  * @param {HTMLElement} container - Element that receives the card.
  * @param {{hasData: boolean, onTab: function(string): void}} opts - Whether the student already has
@@ -46,12 +36,15 @@ export function renderReleaseNotice(container, { hasData, onTab }) {
     if (seen === version) return false;
 
     // Users of versions without this key who already have data are updating, not new
-    const isNew = !seen && !hasData;
-    const card = isNew ? welcomeCard(onTab) : whatsNewCard(version);
+    if (seen || hasData) {
+        write(SEEN_KEY, version);
+        return false;
+    }
+    const card = welcomeCard(onTab);
     const close = document.createElement("button");
     close.type = "button";
     close.className = "sia-notice-close";
-    close.textContent = isNew ? "Entendido" : "Cerrar";
+    close.textContent = "Entendido";
     close.addEventListener("click", () => {
         write(SEEN_KEY, version);
         card.remove();
@@ -100,18 +93,5 @@ function welcomeCard(onTab) {
     privacy.className = "sia-notice-note";
     privacy.textContent = "Tus datos se guardan solo en este navegador; no se envían a ningún servidor.";
     card.append(intro, list, privacy);
-    return card;
-}
-
-function whatsNewCard(version) {
-    const card = baseCard(`Novedades de la versión ${version}`);
-    const list = document.createElement("ul");
-    list.className = "sia-notice-list";
-    for (const item of WHATS_NEW) {
-        const li = document.createElement("li");
-        li.textContent = item;
-        list.appendChild(li);
-    }
-    card.appendChild(list);
     return card;
 }

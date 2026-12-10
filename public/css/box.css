@@ -223,7 +223,7 @@
     color: #0f6d59 !important;
 }
 
-/* Welcome / what's new card */
+/* Welcome card */
 .sia-notice {
     position: relative;
     margin: 0 0 1rem;
@@ -238,10 +238,9 @@
 .sia-notice-title { font-weight: 700; color: #0f6d59; margin-bottom: 0.4rem; }
 .sia-notice-text, .sia-notice-note { margin: 0.25rem 0; }
 .sia-notice-note { color: #64748b; font-size: 0.82rem; }
-.sia-notice-steps, .sia-notice-list { margin: 0.4rem 0 0.6rem; padding-left: 1.3rem; }
+.sia-notice-steps { margin: 0.4rem 0 0.6rem; padding-left: 1.3rem; }
 .sia-notice-steps li { margin: 0.35rem 0; }
 .sia-notice-steps li > span { margin-right: 0.5rem; }
-.sia-notice-list li { margin: 0.2rem 0; }
 .sia-notice-close {
     border: 1px solid #0f6d59;
     background: #0f6d59;

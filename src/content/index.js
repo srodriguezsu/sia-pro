@@ -297,7 +297,7 @@ function bindUIEvents() {
                 hasData: Boolean(asignaturas && Object.keys(asignaturas).length > 0),
                 onTab: (name) => document.querySelector(`.sia-tab[data-tab="${name}"]`)?.click()
             });
-            // One prompt at a time: the rating waits while a welcome/what's-new card is shown
+            // One prompt at a time: the rating waits while a welcome card is shown
             if (noticeShown) document.getElementById("sia-rating-slot").innerHTML = "";
             else renderRatingNudge(document.getElementById("sia-rating-slot"));
             verifyAccountOnce();
