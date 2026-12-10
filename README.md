@@ -2,7 +2,16 @@
 
 # SIA UNAL Pro - Extensión de Navegador
 
-Enlace oficial [Chrome Webstore](https://chromewebstore.google.com/detail/ebcehhmonbffeaomdbjkodgkffpfllhi?utm_source=item-share-cb)
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/ebcehhmonbffeaomdbjkodgkffpfllhi?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/ebcehhmonbffeaomdbjkodgkffpfllhi)
+[![Usuarios](https://img.shields.io/chrome-web-store/users/ebcehhmonbffeaomdbjkodgkffpfllhi)](https://chromewebstore.google.com/detail/ebcehhmonbffeaomdbjkodgkffpfllhi)
+[![Calificación](https://img.shields.io/chrome-web-store/rating/ebcehhmonbffeaomdbjkodgkffpfllhi)](https://chromewebstore.google.com/detail/ebcehhmonbffeaomdbjkodgkffpfllhi)
+[![Issues](https://img.shields.io/github/issues/srodriguezsu/sia-pro)](https://github.com/srodriguezsu/sia-pro/issues)
+
+Extensión para Chrome (y navegadores basados en Chromium) que mejora el **SIA de la Universidad Nacional de Colombia**: calculadora de promedio, PAPA proyectado, historia académica, avance de carrera y generador de horarios sin cruces.
+
+**[Instalar desde la Chrome Web Store »](https://chromewebstore.google.com/detail/ebcehhmonbffeaomdbjkodgkffpfllhi)**
+
+> Proyecto estudiantil independiente. No está afiliado ni respaldado por la Universidad Nacional de Colombia.
 
 ## Objetivo del Proyecto
 
@@ -92,9 +101,12 @@ SIA UNAL Pro mejora la experiencia del SIA para los estudiantes de la Universida
 ## Requisitos
 
 - Navegador compatible con extensiones (Chrome, Brave, Edge, Opera, etc.)
+- Node.js 18+ y npm (solo para compilar desde el código)
 - Acceso al SIA de la Universidad Nacional de Colombia (UNAL)
 
 ## Instalación
+
+La forma recomendada es instalarla desde la [Chrome Web Store](https://chromewebstore.google.com/detail/ebcehhmonbffeaomdbjkodgkffpfllhi). Para desarrollo o para probar cambios:
 
 1. Clona o descarga este repositorio.
 2. Instala las dependencias y compila el proyecto:
@@ -122,6 +134,19 @@ cd dist && zip -r ../sia-pro.zip . * && cd ..
    - **Avance**: avance de créditos, proyección y créditos por tipología.
    - **Horario**: planeador, calendario semanal y generador de horarios.
    - **Exportar**: CSV y diccionario de datos.
+
+## Desarrollo
+
+- `npm run build` genera la extensión en `dist/`. Después de cada build, pulsa **Recargar** en `chrome://extensions/` y refresca el SIA.
+- La extensión depende de la estructura HTML del SIA. Si el SIA cambia, lo primero que suele romperse son los selectores en `src/utils/selectors.js` y la extracción en `src/scraper/domScraper.js`.
+- Los cálculos (promedios, PAPA, avance, horarios) viven en `src/domain/` y no tocan el DOM, así que son el lugar indicado para corregir errores de cálculo.
+
+## Contribuir
+
+¡Las contribuciones son bienvenidas! Lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de empezar.
+
+- **¿Encontraste un error?** Abre un [issue](https://github.com/srodriguezsu/sia-pro/issues/new/choose) indicando la sección del SIA, el navegador y qué esperabas ver. **No incluyas capturas con tus notas, nombre o documento sin taparlos.**
+- **¿Tienes una idea?** Abre un issue de tipo sugerencia para discutirla antes de programarla.
 
 ## Licencia
 
